@@ -16,8 +16,8 @@ export async function mockReportApi(
     const s = typeof opts.status === 'function' ? opts.status(calls.length) : opts.status ?? 201;
     await route.fulfill({
       status: s,
-      contentType: 'application/json',
-      body: JSON.stringify(s < 300 ? { id: `srv-${calls.length}` } : { detail: 'mock error' }),
+      contentType: s < 300 ? 'application/json' : 'application/problem+json',
+      body: JSON.stringify(s < 300 ? { id: `srv-${calls.length}` } : { status: s, title: 'mock error' }),
     });
   });
   return calls;
@@ -25,11 +25,11 @@ export async function mockReportApi(
 
 export async function fillReport(page: Page, r: Partial<typeof validReport> = {}) {
   const d = { ...validReport, ...r };
-  await page.getByTestId(T.lat).fill(d.lat);
-  await page.getByTestId(T.lon).fill(d.lon);
-  await page.getByTestId(T.amount).selectOption(d.amount);
-  await page.getByTestId(T.wasteType).selectOption(d.wasteType);
-  if (d.notes) await page.getByTestId(T.notes).fill(d.notes);
+  await page.getByTestId(T.latitude).fill(d.latitude);
+  await page.getByTestId(T.longitude).fill(d.longitude);
+  await page.getByTestId(T.amount).selectOption(d.amount_bucket);
+  await page.getByTestId(T.wasteType).selectOption(d.waste_type);
+  if (d.description) await page.getByTestId(T.description).fill(d.description);
 }
 
 export const submit = (page: Page) => page.getByTestId(T.submit).click();
@@ -41,7 +41,7 @@ export async function loadThenGoOffline(page: Page, context: BrowserContext) {
   await context.setOffline(true);
 }
 
-/** Read raw queue records straight from IndexedDB. */
+/** Read raw QueuedReport records straight from IndexedDB. */
 export async function readOutbox(page: Page): Promise<any[]> {
   return page.evaluate(
     ({ name, store }) =>
