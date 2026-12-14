@@ -58,7 +58,7 @@ Only the `data-testid` selectors and the IndexedDB database/store names are assu
 | B9 | Server 422 on sync | Marked `failed`, **no** infinite retry |
 | B10 | 401 on sync | Report kept, not discarded |
 | B11 | Connection drops mid-sync | Unsent items remain queued |
-| B12 | Retry after failure | Same `X-Idempotency-Key` (= `local_id`) reused |
+| B12 | Retry after failure | Same `Idempotency-Key` (= `local_id`) reused |
 | B13 | Online/offline flapping | Report sent once |
 | B14 | Two tabs | Report sent once |
 

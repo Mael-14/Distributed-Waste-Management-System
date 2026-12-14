@@ -12,7 +12,7 @@
 
 // --- API (via the gateway) ---------------------------------------------
 export const REPORT_API = '**/v1/api/locations/reports';   // POST create report
-export const IDEMPOTENCY_HEADER = 'x-idempotency-key';     // value = QueuedReport.local_id (Feature 20 handles it server-side)
+export const IDEMPOTENCY_HEADER = 'idempotency-key';       // header name as read by Feature 20 (services/locations/app/idempotency.py, PR #182); value = QueuedReport.local_id
 
 export const AMOUNT_BUCKETS = ['empty', 'low', 'moderate', 'high', 'overflow'] as const;
 export const WASTE_TYPES = [

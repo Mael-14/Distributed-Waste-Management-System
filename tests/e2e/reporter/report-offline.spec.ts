@@ -134,7 +134,7 @@ test.describe('Report form — offline queue & deferred sync', () => {
   });
 
   test.describe('no duplicates (client side)', () => {
-    test('X-Idempotency-Key equals the queue item local_id and is reused on retry', async ({ page, context }) => {
+    test('Idempotency-Key equals the queue item local_id and is reused on retry', async ({ page, context }) => {
       const calls = await mockReportApi(page, { status: (n) => (n === 1 ? 503 : 201) });
       await loadThenGoOffline(page, context);
       await fillReport(page);
@@ -177,6 +177,6 @@ test.describe('Report form — offline queue & deferred sync', () => {
 // Blocked on features that are not merged yet. Un-fixme when they land.
 test.describe('later dependencies', () => {
   test.fixme('offline report with a photo syncs the photo after the report (Feature 19)', async () => {});
-  test.fixme('replaying the same X-Idempotency-Key returns the original report, no duplicate row (Feature 20, server side)', async () => {});
+  test.fixme('replaying the same Idempotency-Key returns the original report, no duplicate row (Feature 20, server side)', async () => {});
   // Cold-start with no network belongs to Feature 44 (PR #102), so it is not tested here.
 });
