@@ -85,3 +85,10 @@ REPORTER_URL=http://localhost:5173 pnpm test:reporter
 ```
 
 Until `feat/obj1/fr-form` exists, **every test is expected to fail**. That is the required "first artefact".
+
+## See also
+
+- [Design decisions](fr-offline-e2e-design.md)
+- [Diagrams](fr-offline-e2e-diagrams.md)
+- [Results, bandwidth and coverage](fr-offline-e2e-results-and-coverage.md)
+- [Recommendations](fr-offline-e2e-recommendations.md)
